@@ -1,7 +1,204 @@
 <!doctype html>
 <html lang="ru">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Форма обратной связи студенческого сайта"><title>Обратная связь — Я студент ВШЭ</title><link rel="stylesheet" href="style.css"><style>.contact-intro .lead { max-width: 30rem; } .form-panel > p:first-of-type { margin-bottom: 1.5rem; }</style></head>
-<body><header class="site-header"><div class="wrap header-row"><a class="brand" href="index.html">НИУ ВШЭ <span>· студенческий взгляд</span></a><nav aria-label="Главная навигация"><a href="index.html">Главная</a><a aria-current="page" href="contact.html">Обратная связь</a></nav></div></header>
-<main class="wrap contact-main"><section class="contact-intro" aria-labelledby="page-title"><p class="eyebrow">Связаться со мной</p><h1 id="page-title">Давайте <em>знакомиться</em></h1><p class="lead">Есть вопрос об учёбе или идея для совместного проекта? Заполните форму — сообщение сохранится сразу после отправки.</p><aside class="note"><h2>Как это работает</h2><p>Ответы сохраняются в Яндекс Формах. Уведомление о новом обращении приходит на мою студенческую почту.</p></aside></section>
-<section class="form-panel" style="border-top:4px solid #1641c8" aria-labelledby="form-title"><h2 id="form-title">Ваше сообщение</h2><p>Заполните форму ниже. Ответ сохранится в Яндекс Формах, а уведомление придёт на студенческую почту.</p><script src="https://forms.yandex.ru/_static/embed.js" defer></script><iframe class="yandex-form" title="Форма обратной связи" src="https://forms.yandex.ru/u/6b140f8a1f1eb5f123870462?iframe=1" name="ya-form-6b140f8a1f1eb5f123870462" width="650" frameborder="0"></iframe><details class="html-demo"><summary>Учебный пример HTML-формы</summary><p>Этот пример показывает стандартные поля HTML. Для настоящего обращения используйте форму Яндекса выше.</p><form id="feedback-form"><fieldset><legend>Контактные данные</legend><div class="form-grid"><div class="field"><label for="name">Имя <span aria-hidden="true">*</span></label><input id="name" name="name" type="text" autocomplete="name" required minlength="2" placeholder="Как к вам обращаться"></div><div class="field"><label for="email">Электронная почта <span aria-hidden="true">*</span></label><input id="email" name="email" type="email" autocomplete="email" required placeholder="name@example.com"></div><div class="field"><label for="phone">Телефон</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 999 123-45-67"></div><div class="field"><label for="date">Удобная дата ответа</label><input id="date" name="date" type="date"></div></div></fieldset><fieldset><legend>Сообщение</legend><div class="field"><label for="topic">Тема</label><select id="topic" name="topic"><optgroup label="Учёба"><option value="Вопрос об учёбе">Вопрос об учёбе</option><option value="Совместный проект">Совместный проект</option></optgroup><optgroup label="Другое"><option value="Другое">Другое</option></optgroup></select></div><div class="field"><label for="subject">Короткая тема письма</label><input id="subject" name="subject" type="text" list="subject-options" placeholder="Например, вопрос о проекте"><datalist id="subject-options"><option value="Вопрос о ВШЭ"><option value="Идея проекта"><option value="Знакомство"></datalist></div><div class="field"><label for="message">Ваше сообщение <span aria-hidden="true">*</span></label><textarea id="message" name="message" rows="6" required minlength="10" placeholder="Расскажите подробнее..."></textarea></div><div class="field"><label for="urgency">Насколько срочно нужен ответ?</label><input id="urgency" name="urgency" type="range" min="1" max="5" value="3"><output id="urgency-value" for="urgency">3 из 5</output></div><div class="choice"><p>Как удобнее общаться?</p><label><input type="radio" name="reply" value="По электронной почте" checked> По электронной почте</label><label><input type="radio" name="reply" value="По телефону"> По телефону</label></div><label class="check"><input type="checkbox" name="copy" value="yes"> Хочу сохранить копию текста перед отправкой</label></fieldset><button class="button" type="submit">Подготовить письмо ↗</button><button class="quiet-button" type="reset">Очистить форму</button><p id="form-status" class="form-status" role="status" aria-live="polite"></p></form></details></section></main>
-<footer class="site-footer"><div class="wrap footer-row"><p>Учебный проект «Я — студент ВШЭ»</p><nav aria-label="Навигация в подвале"><a href="index.html">Главная</a><a href="contact.html">Обратная связь</a></nav></div></footer><script src="script.js" defer></script></body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Форма обратной связи студенческого сайта" />
+    <title>Обратная связь — Я студент ВШЭ</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .contact-intro .lead {
+        max-width: 30rem;
+      }
+      .form-panel > p:first-of-type {
+        margin-bottom: 1.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="brand" href="index.html">
+          НИУ ВШЭ
+          <span>· студенческий взгляд</span>
+        </a>
+        <nav aria-label="Главная навигация">
+          <a href="index.html">Главная</a>
+          <a aria-current="page" href="contact.html">Обратная связь</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap contact-main">
+      <section class="contact-intro" aria-labelledby="page-title">
+        <p class="eyebrow">Связаться со мной</p>
+        <h1 id="page-title">
+          Давайте
+          <em>знакомиться</em>
+        </h1>
+        <p class="lead">
+          Есть вопрос об учёбе или идея для совместного проекта? Заполните форму — сообщение
+          сохранится сразу после отправки.
+        </p>
+        <aside class="note">
+          <h2>Как это работает</h2>
+          <p>
+            Ответы сохраняются в Яндекс Формах. Уведомление о новом обращении приходит на мою
+            студенческую почту.
+          </p>
+        </aside>
+      </section>
+      <section
+        class="form-panel"
+        style="border-top: 4px solid #1641c8"
+        aria-labelledby="form-title"
+      >
+        <h2 id="form-title">Ваше сообщение</h2>
+        <p>
+          Заполните форму ниже. Ответ сохранится в Яндекс Формах, а уведомление придёт на
+          студенческую почту.
+        </p>
+        <script src="https://forms.yandex.ru/_static/embed.js" defer></script>
+        <iframe
+          class="yandex-form"
+          title="Форма обратной связи"
+          src="https://forms.yandex.ru/u/6b140f8a1f1eb5f123870462?iframe=1"
+          name="ya-form-6b140f8a1f1eb5f123870462"
+          width="650"
+          frameborder="0"
+        ></iframe>
+        <details class="html-demo">
+          <summary>Учебный пример HTML-формы</summary>
+          <p>
+            Этот пример показывает стандартные поля HTML. Для настоящего обращения используйте форму
+            Яндекса выше.
+          </p>
+          <form id="feedback-form">
+            <fieldset>
+              <legend>Контактные данные</legend>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="name">
+                    Имя
+                    <span aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    autocomplete="name"
+                    required
+                    minlength="2"
+                    placeholder="Как к вам обращаться"
+                  />
+                </div>
+                <div class="field">
+                  <label for="email">
+                    Электронная почта
+                    <span aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    required
+                    placeholder="name@example.com"
+                  />
+                </div>
+                <div class="field">
+                  <label for="phone">Телефон</label>
+                  <input
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    autocomplete="tel"
+                    placeholder="+7 999 123-45-67"
+                  />
+                </div>
+                <div class="field">
+                  <label for="date">Удобная дата ответа</label>
+                  <input id="date" name="date" type="date" />
+                </div>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Сообщение</legend>
+              <div class="field">
+                <label for="topic">Тема</label>
+                <select id="topic" name="topic">
+                  <optgroup label="Учёба">
+                    <option value="Вопрос об учёбе">Вопрос об учёбе</option>
+                    <option value="Совместный проект">Совместный проект</option>
+                  </optgroup>
+                  <optgroup label="Другое"><option value="Другое">Другое</option></optgroup>
+                </select>
+              </div>
+              <div class="field">
+                <label for="subject">Короткая тема письма</label>
+                <input
+                  id="subject"
+                  name="subject"
+                  type="text"
+                  list="subject-options"
+                  placeholder="Например, вопрос о проекте"
+                />
+                <datalist id="subject-options">
+                  <option value="Вопрос о ВШЭ"></option>
+                  <option value="Идея проекта"></option>
+                  <option value="Знакомство"></option>
+                </datalist>
+              </div>
+              <div class="field">
+                <label for="message">
+                  Ваше сообщение
+                  <span aria-hidden="true">*</span>
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="6"
+                  required
+                  minlength="10"
+                  placeholder="Расскажите подробнее..."
+                ></textarea>
+              </div>
+              <div class="field">
+                <label for="urgency">Насколько срочно нужен ответ?</label>
+                <input id="urgency" name="urgency" type="range" min="1" max="5" value="3" />
+                <output id="urgency-value" for="urgency">3 из 5</output>
+              </div>
+              <div class="choice">
+                <p>Как удобнее общаться?</p>
+                <label>
+                  <input type="radio" name="reply" value="По электронной почте" checked />
+                  По электронной почте
+                </label>
+                <label>
+                  <input type="radio" name="reply" value="По телефону" />
+                  По телефону
+                </label>
+              </div>
+              <label class="check">
+                <input type="checkbox" name="copy" value="yes" />
+                Хочу сохранить копию текста перед отправкой
+              </label>
+            </fieldset>
+            <button class="button" type="submit">Подготовить письмо ↗</button>
+            <button class="quiet-button" type="reset">Очистить форму</button>
+            <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </details>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <p>Учебный проект «Я — студент ВШЭ»</p>
+        <nav aria-label="Навигация в подвале">
+          <a href="index.html">Главная</a>
+          <a href="contact.html">Обратная связь</a>
+        </nav>
+      </div>
+    </footer>
+    <script src="script.js" defer></script>
+  </body>
+</html>
