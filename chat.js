@@ -31,8 +31,13 @@ const topics = [
 ];
 
 function getReply(text) {
-  const words = text.toLowerCase().replaceAll("ё", "е").split(/[^а-яa-z]+/);
-  const topic = topics.find(item => item.words.some(word => words.includes(word.replaceAll("ё", "е"))));
+  const words = text
+    .toLowerCase()
+    .replaceAll("ё", "е")
+    .split(/[^а-яa-z]+/);
+  const topic = topics.find((item) =>
+    item.words.some((word) => words.includes(word.replaceAll("ё", "е"))),
+  );
   if (!topic) return "Такой вопрос лучше отправить через форму обратной связи.";
   const index = Math.floor(Math.random() * topic.answers.length);
   return topic.answers[index];
@@ -51,7 +56,7 @@ function initChat() {
     messages.scrollTop = messages.scrollHeight;
   }
 
-  form.addEventListener("submit", event => {
+  form.addEventListener("submit", (event) => {
     event.preventDefault();
     const text = input.value.trim();
     if (!text) return;
@@ -59,5 +64,95 @@ function initChat() {
     input.value = "";
     input.focus();
     setTimeout(() => addMessage(getReply(text), false), 600);
+  });
+
+  initVoice(addMessage);
+}
+
+function initVoice(addMessage) {
+  const record = document.querySelector("#record");
+  const status = document.querySelector("#voice-status");
+  const preview = document.querySelector("#preview");
+  const player = preview.querySelector("audio");
+  let recorder;
+
+  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+    record.hidden = true;
+    status.textContent = "Запись голоса недоступна в этом браузере.";
+    return;
+  }
+
+  function releaseMic(stream) {
+    stream.getTracks().forEach((track) => track.stop());
+  }
+
+  record.addEventListener("click", async () => {
+    record.disabled = true;
+    if (recorder?.state === "recording") {
+      recorder.stop();
+      return;
+    }
+
+    let stream;
+    status.textContent = "Запрашиваю доступ к микрофону…";
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      recorder = new MediaRecorder(stream);
+      const chunks = [];
+      recorder.ondataavailable = (event) => {
+        if (event.data.size) chunks.push(event.data);
+      };
+      recorder.onstop = () => {
+        releaseMic(stream);
+        record.disabled = false;
+        record.textContent = "Записать голосовое";
+        if (!chunks.length) {
+          status.textContent = "Запись пустая. Попробуйте ещё раз.";
+          return;
+        }
+        const audio = new Blob(chunks, { type: chunks[0].type });
+        player.src = URL.createObjectURL(audio);
+        status.textContent = "Запись готова";
+        record.hidden = true;
+        preview.hidden = false;
+      };
+      recorder.start();
+      record.textContent = "Остановить запись";
+      status.textContent = "Идёт запись…";
+    } catch (error) {
+      if (stream) releaseMic(stream);
+      status.textContent =
+        error.name === "NotAllowedError"
+          ? "Нет разрешения на запись с микрофона."
+          : "Микрофон недоступен.";
+    }
+    record.disabled = false;
+  });
+
+  function closePreview() {
+    player.pause();
+    player.removeAttribute("src");
+    player.load();
+    preview.hidden = true;
+    record.hidden = false;
+    status.textContent = "";
+  }
+
+  document.querySelector("#discard").addEventListener("click", () => {
+    URL.revokeObjectURL(player.src);
+    closePreview();
+  });
+
+  document.querySelector("#send-voice").addEventListener("click", () => {
+    const audio = new Audio(player.src);
+    audio.controls = true;
+    audio.setAttribute("aria-label", "Голосовое сообщение");
+    addMessage(audio, true);
+    closePreview();
+    addMessage("Голосовое получил! На вопросы могу ответить только по тексту.", false);
+  });
+
+  window.addEventListener("pagehide", () => {
+    if (recorder) releaseMic(recorder.stream);
   });
 }

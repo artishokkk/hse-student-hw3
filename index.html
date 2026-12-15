@@ -273,12 +273,31 @@
         <p>Ответы автоматические. Переписка остаётся в этой вкладке до перезагрузки.</p>
         <div class="conversation">
           <div id="messages" role="log" aria-label="Переписка" tabindex="0">
-            <p class="bubble">Привет! О чём поговорим? Могу рассказать про учёбу, кампус или проект.</p>
+            <p class="bubble">
+              Привет! О чём поговорим? Могу рассказать про учёбу, кампус или проект.
+            </p>
           </div>
           <form id="chat-form" autocomplete="off">
-            <input id="chat-text" aria-label="Сообщение" placeholder="Сообщение" maxlength="1000" required />
+            <input
+              id="chat-text"
+              aria-label="Сообщение"
+              placeholder="Сообщение"
+              maxlength="1000"
+              required
+            />
             <button type="submit" class="button">Отправить</button>
           </form>
+          <div class="voice">
+            <button type="button" class="text-button" id="record">Записать голосовое</button>
+            <span id="voice-status" role="status"></span>
+          </div>
+          <div id="preview" hidden>
+            <audio controls aria-label="Предпрослушивание записи"></audio>
+            <div class="voice">
+              <button type="button" class="text-button" id="send-voice">Отправить голосовое</button>
+              <button type="button" class="quiet-button" id="discard">Удалить запись</button>
+            </div>
+          </div>
         </div>
       </section>
     </main>
