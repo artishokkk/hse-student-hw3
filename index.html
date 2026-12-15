@@ -260,12 +260,15 @@
       </section>
       <section class="wrap section" id="campus" aria-labelledby="campus-title">
         <p class="eyebrow">05 / Москва</p>
-        <h2 id="campus-title">Вышка на Мясницкой</h2>
-        <p>Москва, ул. Мясницкая, 20 · метро «Лубянка»</p>
-        <div id="map" tabindex="0" aria-label="Карта района Мясницкой улицы">
-          <span id="pin" hidden>ВШЭ · Мясницкая, 20</span>
+        <h2 id="campus-title">Корпуса Вышки в Москве</h2>
+        <div class="map-tools">
+          <label for="building">Адрес</label>
+          <select id="building"><option value="">Все адреса</option></select>
+          <button type="button" class="text-button" id="recenter">Показать все</button>
         </div>
-        <button type="button" class="text-button" id="recenter" hidden>Вернуться к корпусу</button>
+        <div id="map" tabindex="0" aria-label="Карта московских корпусов ВШЭ"></div>
+        <p id="map-caption" aria-live="polite"></p>
+        <a href="https://www.hse.ru/buildinghse/list">Справочник зданий ВШЭ и маршруты от метро</a>
       </section>
       <section class="wrap section" id="chat" aria-labelledby="chat-title">
         <p class="eyebrow">06 / виртуальный чат</p>
@@ -311,6 +314,7 @@
         </nav>
       </div>
     </footer>
+    <script src="buildings.js" defer></script>
     <script src="chat.js" defer></script>
     <script src="script.js" defer></script>
   </body>

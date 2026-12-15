@@ -5,19 +5,54 @@ function initMap() {
     mapBox.textContent = "Не удалось загрузить карту.";
     return;
   }
-  const center = ol.proj.fromLonLat([37.633428, 55.761553]);
-  const view = new ol.View({ center, zoom: 16 });
+  const select = document.querySelector("#building");
+  const caption = document.querySelector("#map-caption");
+  const view = new ol.View({ center: ol.proj.fromLonLat([37.62, 55.75]), zoom: 10 });
   const map = new ol.Map({
     target: mapBox,
     layers: [new ol.layer.Tile({ source: new ol.source.OSM() })],
     view,
   });
-  const pin = document.querySelector("#pin");
-  pin.hidden = false;
-  map.addOverlay(new ol.Overlay({ element: pin, position: center, positioning: "bottom-center" }));
-  const recenter = document.querySelector("#recenter");
-  recenter.hidden = false;
-  recenter.addEventListener("click", () => view.animate({ center, zoom: 16, duration: 400 }));
+
+  const points = buildings.map(building => ol.proj.fromLonLat(building.coords));
+  const bounds = ol.extent.boundingExtent(points);
+  const markers = [];
+
+  function showBuilding(value) {
+    select.value = value;
+    markers.forEach((marker, index) => {
+      marker.classList.toggle("selected", String(index) === value);
+    });
+    view.cancelAnimations();
+    if (value === "") {
+      view.fit(bounds, { padding: [40, 40, 40, 40] });
+      caption.textContent = `На карте ${buildings.length} адресов. У корпусов с общим адресом одна метка.`;
+    } else {
+      view.animate({ center: points[value], zoom: 17, duration: 450 });
+      caption.textContent = buildings[value].address;
+    }
+  }
+
+  buildings.forEach((building, index) => {
+    const value = String(index);
+    select.add(new Option(building.address, value));
+    const marker = document.createElement("button");
+    marker.type = "button";
+    marker.className = "map-marker";
+    marker.title = building.address;
+    marker.setAttribute("aria-label", building.address);
+    marker.addEventListener("click", () => showBuilding(value));
+    markers.push(marker);
+    map.addOverlay(new ol.Overlay({
+      element: marker,
+      position: points[index],
+      positioning: "center-center",
+    }));
+  });
+
+  select.addEventListener("change", () => showBuilding(select.value));
+  document.querySelector("#recenter").addEventListener("click", () => showBuilding(""));
+  showBuilding("");
 }
 
 window.onload = function () {
