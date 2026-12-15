@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Небольшой сайт о студенческой жизни в НИУ ВШЭ">
+  <title>Я — студент ВШЭ</title>
+  <link rel="stylesheet" href="style.css">
+  <style>html { scroll-behavior: smooth; } .hero .lead { max-width: 34rem; } .hero-art figcaption { font-style: italic; }</style>
+  <base href="./">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row"><a class="brand" href="index.html">НИУ ВШЭ <span>· студенческий взгляд</span></a>
+      <nav aria-label="Главная навигация"><a aria-current="page" href="index.html">Главная</a><a href="contact.html">Обратная связь</a><a href="#study">Учёба</a></nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero wrap" aria-labelledby="page-title">
+      <div><p class="eyebrow">Мой университет · мои возможности</p><h1 id="page-title">Я — студент <em>ВШЭ</em></h1><p class="lead">Учёба здесь для меня — это вопросы, проекты и люди, с которыми интересно искать ответы.</p><a class="button" href="contact.html">Написать мне <span aria-hidden="true">↗</span></a></div>
+      <figure class="hero-art"><picture><source srcset="assets/campus.svg" type="image/svg+xml"><img src="assets/campus.svg" alt="Стилизованное здание университета и студенты перед ним" width="640" height="460"></picture><figcaption>Иллюстрация к студенческой жизни</figcaption></figure>
+    </section>
+    <hr>
+    <section id="study" class="wrap section" aria-labelledby="study-title"><p class="eyebrow">01 / учёба</p><h2 id="study-title">Что значит быть студентом</h2><div class="cards">
+      <article class="card"><span class="card-no" style="color:#234bd8">01</span><h3>Разбираться глубже</h3><p>На занятиях я учусь <strong>задавать вопросы</strong>, искать источники и проверять идеи на практике.</p></article>
+      <article class="card"><span class="card-no" style="color:#a75316">02</span><h3>Работать вместе</h3><p>Командные задания помогают слышать других и объяснять собственную точку зрения <em>ясно и по делу</em>.</p></article>
+      <article class="card"><span class="card-no" style="color:#166f62">03</span><h3>Пробовать новое</h3><p>Проект, стажировка или студенческое событие — повод выйти за рамки привычного.</p></article>
+    </div></section>
+    <section class="wrap section split" aria-labelledby="day-title"><div><p class="eyebrow">02 / мой день</p><h2 id="day-title">Обычный день, разные задачи</h2><p>Утром — лекция и заметки, днём — обсуждение проекта, вечером — время на самостоятельную работу. <mark>Любопытство</mark> связывает эти части дня.</p><blockquote cite="https://www.hse.ru/"><p>Учиться — значит замечать новое и не бояться сложных вопросов.</p></blockquote></div><aside class="note"><h3>Мой маршрут</h3><ol><li>Планирую задачи</li><li>Иду на занятия</li><li>Обсуждаю проект</li><li>Подвожу итоги</li></ol><p><small>Это пример личного студенческого расписания.</small></p></aside></section>
+    <section class="wrap section" aria-labelledby="tools-title"><p class="eyebrow">03 / инструменты</p><h2 id="tools-title">Что помогает в работе</h2><div class="two-col"><div><h3>Навыки</h3><ul><li>Поиск и оценка информации</li><li>Командная работа</li><li>Работа с <abbr title="HyperText Markup Language">HTML</abbr></li></ul></div><div><h3>Небольшой словарь</h3><dl><dt>Семестр</dt><dd>Часть учебного года.</dd><dt>Проект</dt><dd>Задача с результатом, который можно показать.</dd></dl></div></div><details><summary>Посмотреть пример недельного плана</summary><table><caption>Пример учебной недели</caption><colgroup><col class="day-col"><col></colgroup><thead><tr><th scope="col">День</th><th scope="col">Задача</th></tr></thead><tbody><tr><th scope="row">Понедельник</th><td>Лекция и конспект</td></tr><tr><th scope="row">Среда</th><td>Командный проект</td></tr><tr><th scope="row">Пятница</th><td>Повторение материала</td></tr></tbody><tfoot><tr><td colspan="2">План может меняться каждую неделю.</td></tr></tfoot></table></details></section>
+    <section class="wrap section lab" aria-labelledby="lab-title"><p class="eyebrow">04 / практика HTML</p><h2 id="lab-title">Небольшая лаборатория тегов</h2><p>Здесь собраны примеры элементов из лекции. Код <code>&lt;data&gt;</code> связывает название с машинным значением: <data value="hse-student">студент ВШЭ</data>. Занятие отмечено временем <time datetime="2026-12-05">5 декабря 2026 года</time>.<br>Следующая строка начинается после явного переноса.</p><div class="lab-grid"><figure><svg viewBox="0 0 240 90" role="img" aria-label="Цветные учебные блоки"><rect x="0" y="0" width="70" height="90" fill="#1844d6"/><rect x="85" y="20" width="70" height="70" fill="#ffbf69"/><circle cx="205" cy="45" r="35" fill="#92d5c6"/></svg><figcaption>Векторная графика через SVG.</figcaption></figure><figure><canvas id="study-canvas" width="240" height="90" aria-label="График роста знаний">График роста знаний.</canvas><figcaption>Графика на canvas.</figcaption></figure></div><p><img class="tiny-image" src="assets/campus.svg" alt="Миниатюра иллюстрации кампуса" usemap="#campus-map" width="120" height="86"><map name="campus-map"><area shape="rect" coords="0,0,120,86" href="contact.html" alt="Перейти к форме обратной связи"></map> Нажмите на миниатюру, чтобы перейти к форме.</p><details><summary>Медиа и встроенный объект</summary><p>Примеры мультимедийных элементов представлены без внешних файлов, чтобы сайт работал автономно.</p><audio controls aria-label="Пример аудиоплеера"><source src="assets/silence.wav" type="audio/wav">Ваш браузер не поддерживает аудио.</audio><object data="assets/campus.svg" type="image/svg+xml" width="120" height="90"><embed src="assets/campus.svg" type="image/svg+xml" width="120" height="90"></object></details><button class="text-button" type="button" id="about-dialog">Зачем здесь эти примеры?</button><dialog id="tag-dialog"><h3>Практика по лекции</h3><p>Эта секция показывает работу графики, медиа и структурных тегов HTML.</p><form method="dialog"><button type="submit">Закрыть</button></form></dialog><noscript><p>JavaScript отключён: интерактивный рисунок и диалог недоступны, остальная страница работает.</p></noscript></section>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-row"><p>Учебный проект «Я — студент ВШЭ»</p><nav aria-label="Навигация в подвале"><a href="index.html">Главная</a><a href="contact.html">Обратная связь</a><a href="https://www.hse.ru/" target="_blank" rel="noopener noreferrer">Сайт НИУ ВШЭ</a></nav></div></footer>
+  <script src="script.js" defer></script>
+</body>
+</html>
