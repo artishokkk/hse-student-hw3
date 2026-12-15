@@ -1,3 +1,17 @@
+.conversation {max-width: 760px; padding: 20px; background: white; border: 1px solid #dfe5f0; border-radius: 18px;}
+#messages {height: 280px; overflow-y: auto; padding: 12px; background: #f5f7fc; border-radius: 12px;}
+.bubble {width: fit-content; max-width: 85%; margin: 0 0 12px; padding: 10px 16px; background: #e2eaff; border-radius: 16px 16px 16px 3px; overflow-wrap: anywhere;}
+.mine {margin-left: auto; background: #1641c8; color: white; border-radius: 16px 16px 3px;}
+#chat-form {display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px;}
+#chat-text {flex: 1 1 200px; min-width: 0; border: 1px solid #bcc9df; border-radius: 8px; padding: 12px; font: inherit;}
+#chat-form .button {margin: 0; flex-grow: 1; padding: 12px 18px;}
+@media(max-width: 520px) {
+  .conversation {padding: 10px;}
+  .contact-intro h1 {font-size: 10vw;}
+  .form-panel, .contact-intro {min-width: 0;}
+  .form-panel {padding: 14px;}
+  .lab-grid figure, audio, canvas {max-width: 100%; min-width: 0;}
+}
 :root {
   font-family: Arial, Helvetica, sans-serif;
   color: #14213d;

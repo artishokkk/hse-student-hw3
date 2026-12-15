@@ -21,6 +21,7 @@ function initMap() {
 }
 
 window.onload = function () {
+  if (document.querySelector("#chat")) initChat();
   initMap();
   const canvas = document.querySelector("#study-canvas");
   if (canvas) {
